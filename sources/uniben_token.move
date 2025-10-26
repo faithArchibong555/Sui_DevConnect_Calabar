@@ -1,13 +1,13 @@
-module token::uniben_token {
+module token::faith_token {
     use std::option;
     use sui::coin::{Self, Coin, TreasuryCap};
     use sui::url;
     use sui::transfer;
     use sui::tx_context::{Self, TxContext};
 
-    public struct UNIBEN_TOKEN has drop {}
+    public struct FAITH_TOKEN has drop {}
 
-    fun init(witness: UNIBEN_TOKEN, ctx: &mut TxContext) {
+    fun init(witness: FAITH_TOKEN, ctx: &mut TxContext) {
         let (mut treasury, metadata) = coin::create_currency(
             witness,
             9,
@@ -33,14 +33,14 @@ module token::uniben_token {
     }
 
     public entry fun transfer_token(
-        coin: Coin<UNIBEN_TOKEN>,
+        coin: Coin<FAITH_TOKEN>,
         recipient: address
     ) {
         transfer::public_transfer(coin, recipient);
     }
 
     public entry fun split_and_transfer(
-        coin: &mut Coin<UNIBEN_TOKEN>,
+        coin: &mut Coin<FAITH_TOKEN>,
         amount: u64,
         recipient: address,
         ctx: &mut TxContext
@@ -50,18 +50,18 @@ module token::uniben_token {
     }
 
     public fun merge_coins(
-        coin1: &mut Coin<UNIBEN_TOKEN>,
-        coin2: Coin<UNIBEN_TOKEN>
+        coin1: &mut Coin<FAITH_TOKEN>,
+        coin2: Coin<FAITH_TOKEN>
     ) {
         coin::join(coin1, coin2);
     }
 
-    public fun get_balance(coin: &Coin<UNIBEN_TOKEN>): u64 {
+    public fun get_balance(coin: &Coin<FAITH_TOKEN>): u64 {
         coin::value(coin)
     }
 
     public entry fun mint_tokens(
-        treasury: &mut TreasuryCap<UNIBEN_TOKEN>,
+        treasury: &mut TreasuryCap<FAITH_TOKEN>,
         amount: u64,
         recipient: address,
         ctx: &mut TxContext
@@ -70,11 +70,11 @@ module token::uniben_token {
         transfer::public_transfer(minted_coins, recipient);
     }
 
-    public fun get_total_supply(treasury: &TreasuryCap<UNIBEN_TOKEN>): u64 {
+    public fun get_total_supply(treasury: &TreasuryCap<FAITH_TOKEN>): u64 {
         coin::total_supply(treasury)
     }
 
-    public entry fun burn_tokens(treasury: &mut TreasuryCap<UNIBEN_TOKEN>, coin: Coin<UNIBEN_TOKEN>) {
+    public entry fun burn_tokens(treasury: &mut TreasuryCap<FAITH_TOKEN>, coin: Coin<FAITH_TOKEN>) {
         coin::burn(treasury, coin);
     }
 }
